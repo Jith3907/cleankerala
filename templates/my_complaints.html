@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}My Complaints - CleanKerala{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4 align-items-center">
+        <div class="col-md-6">
+            <h1 class="h2 fw-bold mb-0">My Complaints</h1>
+            <p class="text-muted mb-0">Track and manage your waste reporting history.</p>
+        </div>
+        <div class="col-md-6 text-md-end mt-3 mt-md-0">
+            <a href="{{ url_for('report_complaint') }}" class="btn btn-primary d-inline-flex align-items-center">
+                <i class="bi bi-plus-lg me-2"></i> Report New Waste
+            </a>
+        </div>
+    </div>
+
+    {% if complaints %}
+        <div class="row g-4">
+            {% for complaint in complaints %}
+                <div class="col-md-6">
+                    <div class="card h-100 border-0 shadow-sm complaint-card">
+                        <div class="card-body p-4 d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-start mb-4">
+                                <div class="badge-container">
+                                    <span class="badge border border-success text-success bg-light text-uppercase mb-2" style="font-size: 0.65rem; letter-spacing: 1px;">
+                                        {{ complaint.waste_type }}
+                                    </span>
+                                </div>
+                                <span class="badge status-badge {{ complaint.status.lower() }}">
+                                    {{ complaint.status }}
+                                </span>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-geo-alt-fill text-primary-green me-2"></i>
+                                    <span class="fw-bold text-dark">{{ complaint.location }}</span>
+                                </div>
+                                <p class="text-muted small mb-0">{{ complaint.description }}</p>
+                            </div>
+                            
+                            <div class="mt-auto pt-4 border-top">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center text-muted small">
+                                        <i class="bi bi-calendar3 me-2"></i>
+                                        {{ complaint.created_at.strftime('%d %b %Y, %H:%M') if complaint.created_at else 'N/A' }}
+                                    </div>
+                                    {% if complaint.image_url %}
+                                        <a href="{{ complaint.image_url }}" target="_blank" class="btn btn-sm btn-light border d-inline-flex align-items-center">
+                                            <i class="bi bi-image me-1"></i> View Photo
+                                        </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card border-0 shadow-sm p-5 text-center empty-state-card mt-4">
+            <div class="card-body py-5">
+                <div class="mb-4">
+                    <div class="d-inline-flex p-4 rounded-circle bg-light-green text-primary-green">
+                        <i class="bi bi-clipboard-x display-4"></i>
+                    </div>
+                </div>
+                <h3 class="fw-bold">No reports found</h3>
+                <p class="text-muted mx-auto mb-4" style="max-width: 450px;">
+                    It looks like you haven't reported any waste issues yet. Help us keep our surroundings clean by lodging your first report card!
+                </p>
+                <a href="{{ url_for('report_complaint') }}" class="btn btn-primary btn-lg px-5">
+                    Lodge First Complaint
+                </a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

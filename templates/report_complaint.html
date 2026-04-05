@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Report Waste - CleanKerala{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="report-container">
+        <div class="report-header mb-5">
+            <h1 class="h2 fw-bold text-dark">Report Waste Complaint</h1>
+            <p class="text-muted">Fill out the details below to help our cleaning crews locate and respond to waste accumulation. Your contribution is vital for a cleaner community.</p>
+        </div>
+
+        <div class="card border-0 shadow-lg report-form-card">
+            <form action="{{ url_for('report_complaint') }}" method="POST">
+                <div class="form-group mb-4">
+                    <label for="waste_type" class="small mb-2 text-uppercase letter-spacing-1">Waste Type</label>
+                    <select name="waste_type" id="waste_type" class="form-select" required>
+                        <option value="" disabled selected>Select Waste Category</option>
+                        <option value="Plastic Waste">Plastic Waste</option>
+                        <option value="Food Waste">Food Waste</option>
+                        <option value="Medical Waste">Medical Waste</option>
+                        <option value="E-Waste">E-Waste</option>
+                        <option value="Mixed Waste">Mixed Waste</option>
+                    </select>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label for="location" class="small mb-2 text-uppercase letter-spacing-1">Precise Location</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0"><i class="bi bi-geo-alt"></i></span>
+                        <input type="text" name="location" id="location" class="form-control border-start-0 ps-0" placeholder="e.g., Near MG Road Metro Station, Ernakulam" required>
+                    </div>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label for="description" class="small mb-2 text-uppercase letter-spacing-1">Detailed Description</label>
+                    <textarea name="description" id="description" class="form-control" rows="4" placeholder="Mention volume of waste, specific landmarks, or any special hazards..." required></textarea>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label for="image_url" class="small mb-2 text-uppercase letter-spacing-1">Evidence Photo URL (Optional)</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0"><i class="bi bi-link-45deg"></i></span>
+                        <input type="text" name="image_url" id="image_url" class="form-control border-start-0 ps-0" placeholder="Paste an image link from Imgur, etc.">
+                    </div>
+                </div>
+
+                <div class="form-note mb-4 border-0 rounded-3 shadow-sm">
+                    <div class="d-flex align-items-start">
+                        <i class="bi bi-info-circle-fill me-3 mt-1 fs-5"></i>
+                        <div>
+                            <p class="mb-0 fw-bold">Important Notice</p>
+                            <p class="mb-0 small opacity-75">Please provide accurate information for faster verification. Responsible reporting helps us allocate resources efficiently where they are needed most.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-3 d-flex align-items-center justify-content-center">
+                    <i class="bi bi-send-check-fill me-2 fs-5"></i> Submit Report card
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

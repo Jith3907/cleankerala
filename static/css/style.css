@@ -1,0 +1,234 @@
+/* CleanKerala Modern Design System */
+:root {
+    /* Color Palette */
+    --primary-green: #10b981; /* Emerald 500 */
+    --dark-green: #065f46;    /* Emerald 800 */
+    --light-green: #ecfdf5;   /* Emerald 50 */
+    --accent-green: #34d399;  /* Emerald 400 */
+    
+    --success-bg: #dcfce7;
+    --success-text: #166534;
+    --warning-bg: #fef9c3;
+    --warning-text: #854d0e;
+    
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-600: #4b5563;
+    --gray-800: #1f2937;
+    
+    /* Layout Tokens */
+    --radius: 1rem;
+    --shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--gray-50);
+    color: var(--gray-800);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+main {
+    flex: 1;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #ffffff;
+    box-shadow: var(--shadow-sm);
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--primary-green) !important;
+    letter-spacing: -0.025em;
+}
+
+/* Hero Section */
+.hero-section {
+    background: radial-gradient(circle at top left, var(--light-green) 0%, #ffffff 100%);
+    padding: 120px 0;
+    text-align: center;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.hero-title {
+    color: var(--dark-green);
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    margin-bottom: 1.5rem;
+}
+
+/* Cards & Buttons */
+.card {
+    border-radius: var(--radius);
+    border: 1px solid var(--gray-200);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.shadow-sm { box-shadow: var(--shadow-sm) !important; }
+.border-0 { border: none !important; }
+
+.btn {
+    border-radius: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary-green);
+    border-color: var(--primary-green);
+}
+
+.btn-primary:hover {
+    background-color: var(--dark-green);
+    border-color: var(--dark-green);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+/* Dashboard Specifics */
+.dashboard-card {
+    background: #ffffff;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow) !important;
+    border-color: var(--accent-green);
+}
+
+.dashboard-icon {
+    font-size: 2.5rem;
+    color: var(--primary-green);
+    background: var(--light-green);
+    width: 60px;
+    height: 60px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+}
+
+.points-badge {
+    background-color: #ffffff;
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    border: 2px solid var(--light-green);
+    color: var(--dark-green);
+    font-weight: 700;
+}
+
+/* Form Styles */
+.report-container {
+    max-width: 700px;
+    margin: 4rem auto;
+}
+
+.report-form-card {
+    background: #ffffff;
+    padding: 3rem;
+    border-top: 6px solid var(--primary-green);
+}
+
+.form-group label {
+    font-weight: 700;
+    color: var(--gray-800);
+    margin-bottom: 0.75rem;
+}
+
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+    padding: 0.875rem;
+    border: 2px solid var(--gray-100);
+    background-color: var(--gray-50);
+}
+
+.form-group input:focus, 
+.form-group select:focus, 
+.form-group textarea:focus {
+    background-color: #fff;
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+}
+
+.form-note {
+    background-color: var(--light-green);
+    border-left: 4px solid var(--primary-green);
+    padding: 1.25rem;
+    font-size: 0.95rem;
+}
+
+/* Complaint Lists & Badges */
+.complaint-card {
+    transition: all 0.3s ease;
+}
+
+.status-badge {
+    font-size: 0.75rem;
+    padding: 0.5rem 1rem;
+    font-weight: 800;
+    letter-spacing: 0.025em;
+}
+
+.status-badge.pending {
+    background-color: var(--warning-bg);
+    color: var(--warning-text);
+}
+
+.status-badge.resolved {
+    background-color: var(--success-bg);
+    color: var(--success-text);
+}
+
+/* Leaderboard */
+.leaderboard-table thead th {
+    background-color: var(--gray-50);
+    color: var(--gray-600);
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: none;
+    padding: 1.25rem;
+}
+
+.leaderboard-table tbody td {
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.table-success {
+    background-color: var(--light-green) !important;
+}
+
+/* Admin Dashboard */
+.stat-card h3 {
+    font-size: 2.25rem;
+    font-weight: 800;
+}
+
+.stat-label {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--gray-600);
+}
+
+footer {
+    padding: 3rem 0;
+    background: #ffffff;
+    border-top: 1px solid var(--gray-200);
+    color: var(--gray-600);
+}

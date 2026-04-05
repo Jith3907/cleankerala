@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}Admin - All Complaints - CleanKerala{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <!-- Admin Header -->
+    <div class="row mb-5 align-items-center">
+        <div class="col-md-6">
+            <h1 class="h2 fw-bold mb-0">Admin Dashboard</h1>
+            <p class="text-muted mb-0">System-wide overview of all reported waste complaints.</p>
+        </div>
+        <div class="col-md-6 text-md-end mt-3 mt-md-0">
+            <a href="{{ url_for('dashboard') }}" class="btn btn-light border d-inline-flex align-items-center">
+                <i class="bi bi-arrow-left me-2"></i> Back to Dashboard
+            </a>
+        </div>
+    </div>
+    
+    <!-- Statistics Section -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm p-4 text-center stat-card h-100">
+                <div class="d-inline-flex align-items-center justify-content-center p-3 rounded-circle bg-light text-primary-green mb-3 mx-auto" style="width: 60px; height: 60px;">
+                    <i class="bi bi-file-earmark-text fs-4"></i>
+                </div>
+                <div class="stat-label">Total Reports</div>
+                <h3 class="mb-0">{{ total_complaints }}</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm p-4 text-center stat-card h-100">
+                <div class="d-inline-flex align-items-center justify-content-center p-3 rounded-circle bg-light text-warning mb-3 mx-auto" style="width: 60px; height: 60px;">
+                    <i class="bi bi-hourglass-split fs-4"></i>
+                </div>
+                <div class="stat-label">Pending Action</div>
+                <h3 class="mb-0 text-warning">{{ pending_complaints }}</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm p-4 text-center stat-card h-100">
+                <div class="d-inline-flex align-items-center justify-content-center p-3 rounded-circle bg-light text-success mb-3 mx-auto" style="width: 60px; height: 60px;">
+                    <i class="bi bi-check2-circle fs-4"></i>
+                </div>
+                <div class="stat-label">Resolved</div>
+                <h3 class="mb-0 text-success">{{ resolved_complaints }}</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm p-4 text-center stat-card h-100">
+                <div class="d-inline-flex align-items-center justify-content-center p-3 rounded-circle bg-light text-info mb-3 mx-auto" style="width: 60px; height: 60px;">
+                    <i class="bi bi-people fs-4"></i>
+                </div>
+                <div class="stat-label">Active Users</div>
+                <h3 class="mb-0 text-info">{{ total_users }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Complaints Management Table -->
+    <div class="card border-0 shadow-sm overflow-hidden">
+        <div class="card-header bg-white py-3 px-4 border-bottom d-flex justify-content-between align-items-center">
+            <h5 class="fw-bold mb-0">Management Queue</h5>
+            <span class="badge bg-light text-dark fw-normal border px-3">Live Feed</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table leaderboard-table mb-0 align-middle">
+                <thead>
+                    <tr>
+                        <th class="px-4">ID</th>
+                        <th>Complaint Detail</th>
+                        <th>Reporter</th>
+                        <th>Status</th>
+                        <th>Timestamp</th>
+                        <th class="text-end px-4">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if complaints %}
+                        {% for complaint in complaints %}
+                            <tr>
+                                <td class="px-4 text-secondary small">#{{ complaint.id }}</td>
+                                <td>
+                                    <div class="fw-bold">{{ complaint.waste_type }}</div>
+                                    <div class="text-muted small"><i class="bi bi-geo-alt-fill me-1"></i>{{ complaint.location }}</div>
+                                </td>
+                                <td>
+                                    <div class="small">
+                                        {% if complaint.author %}
+                                            <span class="fw-bold">{{ complaint.author.full_name if complaint.author.full_name else 'Unnamed User' }}</span>
+                                            <div class="text-muted" style="font-size: 0.75rem;">{{ complaint.author.email }}</div>
+                                        {% else %}
+                                            <span class="text-muted italic">N/A</span>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge status-badge {{ complaint.status.lower() }}">
+                                        {{ complaint.status }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <small class="text-muted">
+                                        {{ complaint.created_at.strftime('%d/%m/%y') }}<br>
+                                        {{ complaint.created_at.strftime('%H:%M') }}
+                                    </small>
+                                </td>
+                                <td class="text-end px-4">
+                                    {% if complaint.status != "Resolved" %}
+                                        <form action="{{ url_for('resolve_complaint', complaint_id=complaint.id) }}" method="POST">
+                                            <button type="submit" class="btn btn-sm btn-success px-3">Resolve</button>
+                                        </form>
+                                    {% else %}
+                                        <span class="text-success small fw-bold"><i class="bi bi-check-all me-1"></i>Done</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="py-5 text-center">
+                                <i class="bi bi-inbox display-4 text-light d-block mb-3"></i>
+                                <span class="text-muted">No complaints in the system.</span>
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

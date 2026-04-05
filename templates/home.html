@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Home - CleanKerala{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <h1 class="hero-title">Keep Kerala Clean & Green</h1>
+        <p class="lead mb-4">Join our initiative to build a sustainable, waste-free environment for our future generations.</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{{ url_for('about') }}" class="btn btn-primary btn-lg px-4">Learn More</a>
+            <a href="{{ url_for('contact') }}" class="btn btn-outline-success btn-lg px-4">Contact Us</a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container py-4">
+        <h2 class="text-center mb-5" style="color: var(--dark-green);">Our Services</h2>
+        <div class="row g-4">
+            <!-- Feature 1 -->
+            <div class="col-md-4">
+                <div class="card feature-card text-center p-4 h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <i class="bi bi-exclamation-triangle-fill feature-icon"></i>
+                        <h4 class="card-title">Easy Complaint Reporting</h4>
+                        <p class="card-text text-muted">Report waste dumps and civic issues quickly directly through our platform to alert the authorities.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Feature 2 -->
+            <div class="col-md-4">
+                <div class="card feature-card text-center p-4 h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <i class="bi bi-truck feature-icon"></i>
+                        <h4 class="card-title">Scheduled Pickup Requests</h4>
+                        <p class="card-text text-muted">Schedule convenient waste collection at your doorstep with our integrated municipal pickup routing.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Feature 3 -->
+            <div class="col-md-4">
+                <div class="card feature-card text-center p-4 h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <i class="bi bi-star-fill feature-icon"></i>
+                        <h4 class="card-title">Earn Green Points</h4>
+                        <p class="card-text text-muted">Get rewarded for your contributions to society. Earn and redeem green points for eco-friendly practices.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

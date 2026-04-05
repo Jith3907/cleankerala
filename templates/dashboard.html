@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - CleanKerala{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h2 mb-0 fw-bold">Dashboard</h1>
+                <div class="points-badge shadow-sm">
+                    <i class="bi bi-stars text-warning me-2"></i>
+                    <span>{{ green_points }} Green Points</span>
+                </div>
+            </div>
+            <div class="card border-0 shadow-sm p-4 bg-light-green text-dark">
+                <h4 class="fw-bold mb-2">Welcome back, {{ user_name }}! 👋</h4>
+                <p class="lead mb-0 opacity-75">Thank you for being a part of CleanKerala. Every report brings us closer to a sustainable future.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Quick Actions -->
+    <h5 class="fw-bold mb-4">Quick Actions</h5>
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <a href="{{ url_for('report_complaint') }}" class="text-decoration-none h-100">
+                <div class="card h-100 border-0 shadow-sm dashboard-card p-4 text-center">
+                    <div class="card-body p-0">
+                        <div class="dashboard-icon">
+                            <i class="bi bi-megaphone-fill"></i>
+                        </div>
+                        <h6 class="fw-bold mb-1">Report Waste</h6>
+                        <p class="text-muted small mb-0">Lodge a complaint</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a href="#" class="text-decoration-none h-100">
+                <div class="card h-100 border-0 shadow-sm dashboard-card p-4 text-center">
+                    <div class="card-body p-0">
+                        <div class="dashboard-icon">
+                            <i class="bi bi-truck"></i>
+                        </div>
+                        <h6 class="fw-bold mb-1">Request Pickup</h6>
+                        <p class="text-muted small mb-0">Schedule collection</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3">
+            <a href="{{ url_for('my_complaints') }}" class="text-decoration-none h-100">
+                <div class="card h-100 border-0 shadow-sm dashboard-card p-4 text-center">
+                    <div class="card-body p-0">
+                        <div class="dashboard-icon">
+                            <i class="bi bi-list-check"></i>
+                        </div>
+                        <h6 class="fw-bold mb-1">My Reports</h6>
+                        <p class="text-muted small mb-0">Track your status</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100 border-0 shadow-sm dashboard-card p-4 text-center">
+                <div class="card-body p-0">
+                    <div class="dashboard-icon">
+                        <i class="bi bi-trophy-fill text-warning"></i>
+                    </div>
+                    <h6 class="fw-bold mb-1">Impact Level</h6>
+                    <p class="text-muted small mb-0">Keep going!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-5">
+        <!-- Leaderboard -->
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="fw-bold mb-0">Top Green Citizens 🏆</h4>
+                </div>
+                {% if top_users %}
+                    <div class="table-responsive">
+                        <table class="table leaderboard-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Name</th>
+                                    <th class="text-end">Green Points</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for leader_user in top_users %}
+                                    <tr {% if leader_user.id == session['user_id'] %}class="table-success"{% endif %}>
+                                        <td class="fw-bold">
+                                            {% if loop.index == 1 %}
+                                                <span class="fs-4">🥇</span>
+                                            {% elif loop.index == 2 %}
+                                                <span class="fs-4">🥈</span>
+                                            {% elif loop.index == 3 %}
+                                                <span class="fs-4">🥉</span>
+                                            {% else %}
+                                                <span class="ms-2">{{ loop.index }}</span>
+                                            {% endif %}
+                                        </td>
+                                        <td class="align-middle">
+                                            <div class="fw-bold text-dark">{{ leader_user.full_name if leader_user.full_name else leader_user.email }}</div>
+                                            {% if leader_user.id == session['user_id'] %}
+                                                <span class="badge bg-primary-green small" style="font-size: 0.6rem;">YOU</span>
+                                            {% endif %}
+                                        </td>
+                                        <td class="text-end align-middle">
+                                            <span class="badge rounded-pill bg-light-green text-dark px-3 py-2 fw-bold">
+                                                {{ leader_user.green_points }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="bi bi-people display-1 text-light"></i>
+                        <p class="text-muted mt-3">No leaderboard data available yet.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Recent Activity Placeholder -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm p-4 h-100">
+                <h4 class="fw-bold mb-4">Recent Activity</h4>
+                <div class="text-center py-5">
+                    <div class="mb-3">
+                        <i class="bi bi-clock-history display-4 text-light"></i>
+                    </div>
+                    <p class="text-muted small">Your recent reporting activity and points history will be listed here.</p>
+                    <div class="mt-4">
+                        <span class="badge bg-light text-muted fw-normal">Coming Soon</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
